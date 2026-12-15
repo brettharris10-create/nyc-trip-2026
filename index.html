@@ -4,130 +4,189 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harris Family NYC Trip — Dec 26–30, 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
     --ink:#1c2430; --muted:#5b6675; --bg:#f7f4ee; --card:#ffffff;
     --accent:#b03a2e; --accent2:#1f5fa8; --line:#e5ded2; --gold:#c9a227;
+    --sat:#b03a2e; --sun:#1f5fa8; --mon:#2e7d4f; --tue:#7d3c98; --wed:#666;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:Georgia,'Times New Roman',serif; background:var(--bg); color:var(--ink); line-height:1.55;}
-  header{background:linear-gradient(160deg,#14202e 0%,#1f3a52 60%,#274b68 100%); color:#fff; padding:56px 20px 44px; text-align:center;}
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:50;}
+  header{position:relative; color:#fff; padding:70px 20px 52px; text-align:center; background:#14202e url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg/1920px-Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg') center 30%/cover no-repeat;}
+  header::before{content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,18,28,.55),rgba(10,18,28,.78));}
+  header>*{position:relative;}
   header .kicker{letter-spacing:.28em; text-transform:uppercase; font-size:.78rem; color:var(--gold); font-family:Helvetica,Arial,sans-serif;}
-  header h1{font-size:2.6rem; font-weight:normal; margin:12px 0 8px;}
-  header p{color:#d7e0ea; font-size:1.05rem;}
-  header .who{margin-top:16px; font-family:Helvetica,Arial,sans-serif; font-size:.9rem; color:#aebfcf;}
-  main{max-width:860px; margin:0 auto; padding:28px 18px 60px;}
-  .fixed{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:8px; padding:18px 22px; margin-bottom:26px;}
+  header h1{font-size:2.6rem; font-weight:normal; margin:12px 0 8px; text-shadow:0 2px 10px rgba(0,0,0,.5);}
+  header p{color:#e6edf4; font-size:1.05rem;}
+  header .who{margin-top:14px; font-family:Helvetica,Arial,sans-serif; font-size:.9rem; color:#c3d2e0;}
+  #countdown{display:inline-block; margin-top:20px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(3px); border-radius:999px; padding:8px 20px; font-family:Helvetica,Arial,sans-serif; font-size:.95rem;}
+  #countdown b{color:var(--gold); font-size:1.1rem;}
+  main{max-width:880px; margin:0 auto; padding:28px 18px 60px;}
+  .fixed{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:8px; padding:18px 22px; margin-bottom:22px;}
   .fixed h2{font-size:1.15rem; margin-bottom:8px; font-family:Helvetica,Arial,sans-serif;}
   .fixed ul{list-style:none;}
-  .fixed li{padding:3px 0;}
+  .fixed li{padding:4px 0;}
   .fixed li span{color:var(--muted); font-size:.92rem;}
-  .day{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 26px; margin-bottom:22px; box-shadow:0 1px 3px rgba(20,32,46,.06);}
-  .day .date{font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2);}
+  .cal{font-family:Helvetica,Arial,sans-serif; font-size:.78rem; background:#eef3f9; color:var(--accent2); border:1px solid #cfdeee; border-radius:999px; padding:2px 10px; text-decoration:none; white-space:nowrap; margin-left:6px;}
+  .cal:hover{background:#dde9f5;}
+  #weather{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px;}
+  .wx{flex:1 1 130px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-align:center;}
+  .wx .d{font-family:Helvetica,Arial,sans-serif; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+  .wx .t{font-size:1.25rem; margin:4px 0 2px;}
+  .wx .c{font-size:.85rem; color:var(--muted);}
+  .wxhead{font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+  #map{height:420px; border-radius:10px; border:1px solid var(--line); margin-bottom:8px; z-index:1;}
+  .maplegend{font-family:Helvetica,Arial,sans-serif; font-size:.82rem; color:var(--muted); margin-bottom:24px;}
+  .maplegend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 4px 0 12px;}
+  .day{background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:22px; box-shadow:0 1px 3px rgba(20,32,46,.06);}
+  .day img.photo{width:100%; height:210px; object-fit:cover; display:block;}
+  .day .body{padding:22px 26px 24px;}
+  .day .date{font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;}
+  .day.sat .date{color:var(--sat);} .day.sun .date{color:var(--sun);} .day.mon .date{color:var(--mon);} .day.tue .date{color:var(--tue);} .day.wed .date{color:var(--wed);}
   .day h2{font-size:1.5rem; font-weight:normal; margin:2px 0 4px;}
   .day .theme{color:var(--muted); font-style:italic; margin-bottom:12px;}
-  .day h3{font-family:Helvetica,Arial,sans-serif; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px;}
   .day ul{margin-left:20px;}
   .day li{margin:5px 0;}
-  .day li b{font-family:Helvetica,Arial,sans-serif; font-size:.88rem; font-weight:bold; color:var(--accent2); margin-right:4px;}
+  .day li b{font-family:Helvetica,Arial,sans-serif; font-size:.88rem; color:var(--accent2); margin-right:4px;}
+  .dir{font-family:Helvetica,Arial,sans-serif; font-size:.76rem; color:var(--accent); text-decoration:none; white-space:nowrap;}
+  .dir:hover{text-decoration:underline;}
   .note{background:#fdf6e3; border:1px solid #eadfae; border-radius:6px; padding:10px 14px; font-size:.95rem; margin-top:14px;}
   .book{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 26px; margin-bottom:22px;}
   .book h2{font-size:1.3rem; font-weight:normal; margin-bottom:10px;}
   .book ol,.book ul{margin-left:22px;}
   .book li{margin:6px 0;}
+  .checks{list-style:none; margin-left:2px;}
+  .checks li{margin:8px 0;}
+  .checks label{cursor:pointer; display:flex; gap:10px; align-items:flex-start;}
+  .checks input{margin-top:5px; width:17px; height:17px; accent-color:var(--accent);}
+  .checks input:checked + span{color:var(--muted); text-decoration:line-through;}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:0 34px;}
+  @media (max-width:640px){ .cols{grid-template-columns:1fr;} }
+  #printbtn{display:block; margin:6px auto 0; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:11px 26px; font-family:Helvetica,Arial,sans-serif; font-size:.95rem; cursor:pointer;}
+  #printbtn:hover{background:#962f24;}
   footer{text-align:center; color:var(--muted); font-size:.85rem; padding:0 20px 40px; font-family:Helvetica,Arial,sans-serif;}
-  @media (max-width:560px){ header h1{font-size:2rem;} .day{padding:20px;} }
+  @media (max-width:560px){ header h1{font-size:2rem;} .day .body{padding:18px;} .day img.photo{height:160px;} }
+  @media print{
+    #snow,#map,#printbtn,.cal,.dir{display:none !important;}
+    body{background:#fff;} header{background:#14202e; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .day,.book,.fixed{break-inside:avoid; box-shadow:none;}
+  }
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <header>
   <div class="kicker">Christmas in New York</div>
   <h1>The Harris Family Takes Manhattan</h1>
   <p>December 26–30, 2026 · 4 nights · The Kimberly Hotel, 145 E 50th Street, Midtown East</p>
-  <div class="who">Brett · Jessi · Kathryn · Sarah · Grandma</div>
+  <div class="who">Brett · Jessi · Kathryn · Sarah · Oma</div>
+  <div><span id="countdown">Counting down…</span></div>
 </header>
 <main>
 
   <section class="fixed">
     <h2>The trip at a glance</h2>
     <ul>
-      <li><strong>Sat Dec 26</strong> — Fly Atlanta to JFK, 9:55 AM to 12:12 PM <span>(Delta)</span></li>
-      <li><strong>Sun Dec 27</strong> — Serendipity 3, 4:30 PM <span>(225 E 60th St, Upper East Side; 2 under Jessi, 2 under Brett)</span></li>
-      <li><strong>Tue Dec 29</strong> — The Lion King, 2:00 PM, Minskoff Theatre <span>(200 W 45th St, 5 tickets confirmed)</span></li>
-      <li><strong>Wed Dec 30</strong> — DL 1409, LaGuardia to Atlanta, 10:00 AM to 12:38 PM <span>(leave the hotel 7:00 to 7:15 AM)</span></li>
+      <li><strong>Sat Dec 26</strong> — Fly Atlanta to JFK, 9:55 AM to 12:12 PM <span>(Delta)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fly%20Atlanta%20to%20JFK%20(Delta)&dates=20261226T145500Z/20261226T171200Z&details=Harris%20family%20NYC%20trip%20begins&location=JFK%20Airport">Add to calendar</a></li>
+      <li><strong>Sun Dec 27</strong> — Serendipity 3, 4:30 PM <span>(225 E 60th St, Upper East Side; 2 under Jessi, 2 under Brett)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Serendipity%203&dates=20261227T213000Z/20261227T230000Z&details=Frrrozen%20Hot%20Chocolate&location=225%20E%2060th%20St%2C%20New%20York%2C%20NY">Add to calendar</a></li>
+      <li><strong>Tue Dec 29</strong> — The Lion King, 2:00 PM, Minskoff Theatre <span>(200 W 45th St, 5 tickets confirmed)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The%20Lion%20King&dates=20261229T190000Z/20261229T214500Z&details=5%20tickets%2C%20Broadway%20Direct%20TGXNC6W&location=Minskoff%20Theatre%2C%20200%20W%2045th%20St%2C%20New%20York%2C%20NY">Add to calendar</a></li>
+      <li><strong>Wed Dec 30</strong> — DL 1409, LaGuardia to Atlanta, 10:00 AM to 12:38 PM <span>(leave the hotel 7:00 to 7:15 AM)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fly%20home%20DL%201409%20LGA%20to%20Atlanta&dates=20261230T150000Z/20261230T173800Z&details=Leave%20the%20Kimberly%20by%207%3A15%20AM&location=LaGuardia%20Airport">Add to calendar</a></li>
     </ul>
   </section>
 
-  <section class="day">
+  <div class="wxhead">New York weather for the trip</div>
+  <div id="weather"><div class="wx"><div class="c">Loading forecast…</div></div></div>
+
+  <div class="wxhead">Every stop, by day</div>
+  <div id="map"></div>
+  <div class="maplegend">Pins:<i style="background:var(--sat)"></i>Saturday<i style="background:var(--sun)"></i>Sunday<i style="background:var(--mon)"></i>Monday<i style="background:var(--tue)"></i>Tuesday<i style="background:#888"></i>Hotel and airports. Tap a pin for the stop.</div>
+
+  <section class="day sat">
+    <img class="photo" alt="Rockefeller Center Christmas tree" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2011_Rockefeller_Center_Christmas_tree_Manhattan_NYC.jpg/1280px-2011_Rockefeller_Center_Christmas_tree_Manhattan_NYC.jpg">
+    <div class="body">
     <div class="date">Saturday · December 26</div>
     <h2>Arrival Day</h2>
     <p class="theme">Settle in, Midtown Christmas magic and Rockefeller Center</p>
     <ul>
       <li><b>12:12 PM</b> Arrive at JFK. Allow 60 to 90 minutes for deplaning, baggage, and the ride in. Take an Uber/Lyft XL or prearranged car to the Kimberly; with five people and luggage, arrange a larger vehicle rather than a standard taxi.</li>
       <li><b>3:00 PM</b> Walk from the Kimberly toward Fifth Avenue and take in the holiday decorations.</li>
-      <li><b>3:15 PM</b> St. Patrick's Cathedral, directly across Fifth Avenue from Rockefeller Center. Best before the tree, while it is still light enough to enjoy the stained glass.</li>
-      <li><b>4:15–5:30 PM</b> Rockefeller Center: the Christmas tree and holiday decorations as it gets dark. FAO Schwarz or the American Girl store if there is time before dinner.</li>
+      <li><b>3:15 PM</b> St. Patrick's Cathedral, directly across Fifth Avenue from Rockefeller Center. Best before the tree, while it is still light enough to enjoy the stained glass. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=St.+Patrick's+Cathedral,+5th+Ave,+New+York,+NY">Directions</a></li>
+      <li><b>4:15–5:30 PM</b> Rockefeller Center: the Christmas tree and holiday decorations as it gets dark. FAO Schwarz or the American Girl store if there is time before dinner. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Rockefeller+Center,+New+York,+NY">Directions</a></li>
       <li><b>6:00–7:30 PM</b> Dinner, kept easy on night one: Ellen's Stardust Diner (singing waitstaff, expect a wait, no reservations), Carmine's (family style Italian, enormous portions), or Bistango right at the hotel if everyone is tired.</li>
     </ul>
+    </div>
   </section>
 
-  <section class="day">
+  <section class="day sun">
+    <img class="photo" alt="Dinosaur skeletons at the American Museum of Natural History" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Duck-Billed_Dinosaur_skeletons_at_American_Museum_of_Natural_History.jpg/1920px-Duck-Billed_Dinosaur_skeletons_at_American_Museum_of_Natural_History.jpg">
+    <div class="body">
     <div class="date">Sunday · December 27</div>
     <h2>Upper West Side and Midtown</h2>
     <p class="theme">Dinosaurs, Central Park, American Girl, FAO Schwarz and Serendipity 3</p>
     <ul>
-      <li><b>9:00 AM–12:00 PM</b> American Museum of Natural History (special holiday hours 9 AM to 8 PM that day; advance tickets recommended). Prioritize the dinosaur fossils, the blue whale, the mammal halls and African elephants, and the space exhibits. About three hours, not everything.</li>
+      <li><b>9:00 AM–12:00 PM</b> American Museum of Natural History (special holiday hours 9 AM to 8 PM that day; advance tickets recommended). Prioritize the dinosaur fossils, the blue whale, the mammal halls and African elephants, and the space exhibits. About three hours, not everything. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=American+Museum+of+Natural+History,+New+York,+NY">Directions</a></li>
       <li><b>12:00–1:00 PM</b> Lunch on the Upper West Side: La Pecora Bianca UWS or a casual café around Columbus Avenue.</li>
-      <li><b>1:00–3:30 PM</b> Central Park, south and central: enter near 79th Street, walk to Strawberry Fields, Bethesda Terrace and the fountain, Bow Bridge if energy holds, then south toward 59th Street. Horse drawn carriage ride and hot chocolate are both on the table; keep it flexible with the weather.</li>
-      <li><b>4:30 PM</b> Serendipity 3, 225 E 60th Street. The Frrrozen Hot Chocolate is the main attraction; the enormous sundaes are built for sharing.</li>
+      <li><b>1:00–3:30 PM</b> Central Park, south and central: enter near 79th Street, walk to Strawberry Fields, Bethesda Terrace and the fountain, Bow Bridge if energy holds, then south toward 59th Street. Horse drawn carriage ride and hot chocolate are both on the table; keep it flexible with the weather. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Bethesda+Terrace,+Central+Park,+New+York,+NY">Directions</a></li>
+      <li><b>4:30 PM</b> Serendipity 3, 225 E 60th Street. The Frrrozen Hot Chocolate is the main attraction; the enormous sundaes are built for sharing. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Serendipity+3,+225+E+60th+St,+New+York,+NY">Directions</a></li>
       <li><b>After</b> American Girl Place (75 Rockefeller Plaza, allow 60 to 75 minutes, doll salon and café) and FAO Schwarz (30 Rockefeller Plaza, allow 45 to 60 minutes, giant piano and toy soldiers).</li>
     </ul>
     <p class="note">Since Serendipity is an early dinner, maybe a light dinner back at the hotel, and possibly a date night after.</p>
+    </div>
   </section>
 
-  <section class="day">
+  <section class="day mon">
+    <img class="photo" alt="Staten Island Ferry" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/NYC_Staten_Island_Ferry_Andrew_J._Barberi.jpg/1920px-NYC_Staten_Island_Ferry_Andrew_J._Barberi.jpg">
+    <div class="body">
     <div class="date">Monday · December 28</div>
     <h2>Lower Manhattan</h2>
     <p class="theme">Statue of Liberty views, Battery Park, 9/11 Memorial and World Trade Center</p>
     <ul>
       <li><b>8:00–9:00 AM</b> Breakfast near the hotel</li>
-      <li><b>9:00–9:30 AM</b> Travel downtown to Whitehall Ferry Terminal (4 South Street). Easiest with five: taxi or rideshare, 20 to 30 minutes. Subway alternative: R train from 49th Street to Whitehall Street.</li>
+      <li><b>9:00–9:30 AM</b> Travel downtown to Whitehall Ferry Terminal (4 South Street). Easiest with five: taxi or rideshare, 20 to 30 minutes. Subway alternative: R train from 49th Street to Whitehall Street. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Whitehall+Ferry+Terminal,+New+York,+NY">Directions</a></li>
       <li><b>9:30–10:30 AM</b> Staten Island Ferry round trip. Completely free, no tickets or reservations. About 25 minutes each way; stay on board at St. George and ride straight back. Outdoor deck for Statue of Liberty and Ellis Island views, indoor seating if it is too cold.</li>
       <li><b>10:30–11:15 AM</b> Battery Park and the waterfront, family pictures and harbor views.</li>
       <li><b>11:30 AM–12:30 PM</b> Lunch in the Financial District: George's at 89 Greenwich Street, a classic diner with a broad menu.</li>
-      <li><b>12:30–1:30 PM</b> 9/11 Memorial, the outdoor reflecting pools (free).</li>
+      <li><b>12:30–1:30 PM</b> 9/11 Memorial, the outdoor reflecting pools (free). <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=9%2F11+Memorial,+New+York,+NY">Directions</a></li>
       <li><b>1:30–3:00 PM</b> Optional 9/11 Museum. Worth it, but emotionally intense; decide based on how the girls are doing.</li>
       <li><b>3:00–4:00 PM</b> The Oculus and World Trade Center.</li>
       <li><b>4:00–5:00 PM</b> Relaxed afternoon, return to the hotel.</li>
       <li><b>5:30–7:00 PM</b> Dinner, and consider exploring the Bryant Park Christmas market.</li>
     </ul>
     <p class="note">Bring warm coats, hats, and gloves; the ferry's outdoor decks are windy in December. Do not pay for a Statue of Liberty cruise when the ferry is free. Check the official ferry schedule closer to the day; midday weekday ferries generally run every 30 minutes.</p>
+    </div>
   </section>
 
-  <section class="day">
+  <section class="day tue">
+    <img class="photo" alt="Times Square and Broadway" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Time_Square_Broadway_%281%29.jpg/1280px-The_Time_Square_Broadway_%281%29.jpg">
+    <div class="body">
     <div class="date">Tuesday · December 29</div>
     <h2>Bryant Park and Broadway</h2>
     <p class="theme">Christmas market, ice skating and The Lion King. Start early.</p>
     <ul>
       <li><b>8:00–8:45 AM</b> Breakfast at the hotel or nearby.</li>
-      <li><b>9:00–10:15 AM</b> Bryant Park ice skating. Reserve the 9 AM session in advance for 5 people to beat the crowds. Admission is free with your own skates; rentals are extra. A session runs about 70 minutes including skates and lockers.</li>
+      <li><b>9:00–10:15 AM</b> Bryant Park ice skating. Reserve the 9 AM session in advance for 5 people to beat the crowds. Admission is free with your own skates; rentals are extra. A session runs about 70 minutes including skates and lockers. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Bryant+Park,+New+York,+NY">Directions</a></li>
       <li><b>10:15–11:15 AM</b> New York Public Library: Astor Hall and the marble staircase, the Rose Main Reading Room if visitor access is open, and the special exhibitions.</li>
       <li><b>11:15 AM–12:00 PM</b> Bryant Park Christmas market and holiday shopping (weekday hours 11 AM to 8 PM).</li>
       <li><b>12:00–12:50 PM</b> Lunch near Bryant Park, possibly swinging back to the hotel to change before the theater.</li>
       <li><b>1:00 PM</b> Walk toward the Minskoff Theatre, arriving around 1:30 PM.</li>
-      <li><b>2:00 PM</b> The Lion King, Minskoff Theatre, 200 W 45th Street.</li>
+      <li><b>2:00 PM</b> The Lion King, Minskoff Theatre, 200 W 45th Street. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Minskoff+Theatre,+200+W+45th+St,+New+York,+NY">Directions</a></li>
       <li><b>5:00–6:00 PM</b> Times Square for family pictures, souvenir shopping, and the lights.</li>
       <li><b>6:00–7:30 PM</b> Dinner: Carmine's, Ellen's Stardust Diner if it did not happen on arrival night, or Bistango near the hotel. Keep the evening flexible.</li>
     </ul>
+    </div>
   </section>
 
-  <section class="day">
+  <section class="day wed">
+    <div class="body">
     <div class="date">Wednesday · December 30</div>
     <h2>Departure Day</h2>
     <ul>
       <li><b>7:00–7:15 AM</b> Leave the hotel. Arrange an Uber/Lyft XL or prebooked vehicle the night before; aim to be at LaGuardia around 8:00 AM.</li>
       <li><b>10:00 AM</b> DL 1409 home to Atlanta, arriving 12:38 PM.</li>
     </ul>
+    </div>
   </section>
 
   <section class="book">
@@ -164,16 +223,118 @@
 
   <section class="book">
     <h2>Booking checklist</h2>
-    <ol>
-      <li>Bryant Park ice skating: Tuesday Dec 29, 9 AM session, 5 people</li>
-      <li>Natural History Museum tickets: Sunday Dec 27, morning, 5 people</li>
-      <li>Dinner reservations for the week (party of five, Christmas week)</li>
-      <li>XL car bookings for JFK pickup and the LaGuardia run</li>
-    </ol>
+    <p style="color:var(--muted); font-size:.92rem; margin-bottom:8px;">Tick things off as they get booked. Your ticks are saved on this device.</p>
+    <ul class="checks" data-store="nyc-book">
+      <li><label><input type="checkbox" id="bk-skate"><span>Bryant Park ice skating: Tuesday Dec 29, 9 AM session, 5 people</span></label></li>
+      <li><label><input type="checkbox" id="bk-amnh"><span>Natural History Museum tickets: Sunday Dec 27, morning, 5 people</span></label></li>
+      <li><label><input type="checkbox" id="bk-dinners"><span>Dinner reservations for the week (party of five, Christmas week)</span></label></li>
+      <li><label><input type="checkbox" id="bk-jfk"><span>XL car booked for the JFK pickup on Saturday</span></label></li>
+      <li><label><input type="checkbox" id="bk-lga"><span>XL car booked for the LaGuardia run on Wednesday</span></label></li>
+    </ul>
     <p class="note">Guiding rule for the week: do not overbook. Christmas week in New York is crowded, so leave room for hot chocolate, pictures, and hotel breaks. The 9/11 Museum stays optional, and Top of the Rock only earns a slot in clear weather.</p>
   </section>
 
+  <section class="book">
+    <h2>Packing list for five</h2>
+    <p style="color:var(--muted); font-size:.92rem; margin-bottom:8px;">Late December in New York, with a windy ferry deck and an outdoor rink on the plan.</p>
+    <div class="cols">
+    <ul class="checks" data-store="nyc-pack">
+      <li><label><input type="checkbox" id="pk-coats"><span>Warm coats for everyone</span></label></li>
+      <li><label><input type="checkbox" id="pk-hats"><span>Hats and gloves for everyone (extras for the girls)</span></label></li>
+      <li><label><input type="checkbox" id="pk-layers"><span>Thermal layers and warm socks</span></label></li>
+      <li><label><input type="checkbox" id="pk-shoes"><span>Comfortable walking shoes, broken in</span></label></li>
+      <li><label><input type="checkbox" id="pk-skates"><span>Skates if you are bringing your own (rentals are the fallback)</span></label></li>
+    </ul>
+    <ul class="checks" data-store="nyc-pack">
+      <li><label><input type="checkbox" id="pk-show"><span>Show outfits for the Lion King</span></label></li>
+      <li><label><input type="checkbox" id="pk-chargers"><span>Phone chargers and a battery pack for long days out</span></label></li>
+      <li><label><input type="checkbox" id="pk-meds"><span>Any daily medications in carry-on</span></label></li>
+      <li><label><input type="checkbox" id="pk-snacks"><span>Travel snacks for the girls</span></label></li>
+      <li><label><input type="checkbox" id="pk-ids"><span>IDs, cards, and the Lion King confirmation (TGXNC6W)</span></label></li>
+    </ul>
+    </div>
+  </section>
+
+  <button id="printbtn" onclick="window.print()">Print this itinerary (a clean copy for Oma)</button>
+
 </main>
-<footer>Harris family trip planner · Source: the family's NYC 12/2026 planning doc · Built with Muse</footer>
+<footer>Harris family trip planner · Source: the family's NYC 12/2026 planning doc · Photos: Wikimedia Commons · Built with Muse</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Countdown to wheels up, Sat Dec 26 2026 9:55 AM ET
+(function(){
+  var target = new Date('2026-12-26T09:55:00-05:00').getTime();
+  var el = document.getElementById('countdown');
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0){ el.innerHTML = 'It is trip time. Have the best week.'; return; }
+    var d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60;
+    el.innerHTML = 'Wheels up in <b>' + d + ' days, ' + h + ' hrs, ' + m + ' min</b>';
+    setTimeout(tick, 30000);
+  }
+  tick();
+})();
+// Weather strip, Open-Meteo for Midtown Manhattan
+(function(){
+  var codes = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Light showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=40.758&longitude=-73.9855&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&start_date=2026-12-26&end_date=2026-12-30';
+  fetch(url).then(function(r){return r.json();}).then(function(j){
+    var d = j.daily, names = ['Sat Dec 26','Sun Dec 27','Mon Dec 28','Tue Dec 29','Wed Dec 30'], html = '';
+    for (var i=0;i<d.time.length;i++){
+      html += '<div class="wx"><div class="d">' + names[i] + '</div><div class="t">' + Math.round(d.temperature_2m_max[i]) + '° / ' + Math.round(d.temperature_2m_min[i]) + '°</div><div class="c">' + (codes[d.weather_code[i]]||'') + (d.precipitation_probability_max && d.precipitation_probability_max[i]!=null ? ' · ' + d.precipitation_probability_max[i] + '% precip' : '') + '</div></div>';
+    }
+    document.getElementById('weather').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('weather').innerHTML = '<div class="wx"><div class="c">Forecast is not loading right now. Late December in New York: plan on highs in the 30s and 40s, colder on the water.</div></div>';
+  });
+})();
+// Map with a pin per stop, colored by day
+(function(){
+  var map = L.map('map').setView([40.745,-73.985], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OpenStreetMap contributors', maxZoom:18}).addTo(map);
+  var colors = {sat:'#b03a2e', sun:'#1f5fa8', mon:'#2e7d4f', tue:'#7d3c98', base:'#666666'};
+  function pin(lat, lng, color, label){
+    L.circleMarker([lat,lng], {radius:8, color:'#fff', weight:2, fillColor:color, fillOpacity:.95}).addTo(map).bindPopup(label);
+  }
+  pin(40.7559,-73.9707, colors.base, '<b>The Kimberly Hotel</b><br>145 E 50th St, home base');
+  pin(40.6413,-73.7781, colors.base, '<b>JFK Airport</b><br>Saturday arrival, 12:12 PM');
+  pin(40.7769,-73.8740, colors.base, '<b>LaGuardia Airport</b><br>Wednesday departure, 10:00 AM');
+  pin(40.7585,-73.9760, colors.sat, '<b>St. Patrick\'s Cathedral</b><br>Saturday 3:15 PM');
+  pin(40.7587,-73.9787, colors.sat, '<b>Rockefeller Center</b><br>Saturday 4:15 PM, the tree');
+  pin(40.7813,-73.9740, colors.sun, '<b>American Museum of Natural History</b><br>Sunday 9:00 AM');
+  pin(40.7736,-73.9708, colors.sun, '<b>Bethesda Terrace, Central Park</b><br>Sunday afternoon walk');
+  pin(40.7616,-73.9645, colors.sun, '<b>Serendipity 3</b><br>Sunday 4:30 PM');
+  pin(40.7580,-73.9772, colors.sun, '<b>American Girl Place and FAO Schwarz</b><br>Rockefeller Plaza, Sunday after Serendipity');
+  pin(40.7013,-74.0129, colors.mon, '<b>Whitehall Ferry Terminal</b><br>Monday 9:30 AM, Staten Island Ferry');
+  pin(40.7033,-74.0170, colors.mon, '<b>Battery Park</b><br>Monday 10:30 AM');
+  pin(40.7115,-74.0134, colors.mon, '<b>9/11 Memorial and the Oculus</b><br>Monday afternoon');
+  pin(40.7536,-73.9832, colors.tue, '<b>Bryant Park</b><br>Tuesday 9:00 AM skating, then the market');
+  pin(40.7527,-73.9813, colors.tue, '<b>New York Public Library</b><br>Tuesday 10:15 AM');
+  pin(40.7580,-73.9865, colors.tue, '<b>Minskoff Theatre</b><br>The Lion King, Tuesday 2:00 PM');
+})();
+// Checklists persist on this device
+document.querySelectorAll('.checks input[type=checkbox]').forEach(function(box){
+  var key = 'harris-nyc-' + box.id;
+  try{ box.checked = localStorage.getItem(key) === '1'; }catch(e){}
+  box.addEventListener('change', function(){ try{ localStorage.setItem(key, box.checked ? '1' : '0'); }catch(e){} });
+});
+// Light snowfall
+(function(){
+  var c = document.getElementById('snow'), x = c.getContext('2d'), W, H, flakes = [];
+  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (var i=0;i<70;i++) flakes.push({x:Math.random()*2000, y:Math.random()*1200, r:Math.random()*2+0.6, s:Math.random()*0.7+0.3, p:Math.random()*6.28});
+  (function draw(t){
+    x.clearRect(0,0,W,H); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath();
+    flakes.forEach(function(f){
+      f.y += f.s; f.x += Math.sin(t/1600 + f.p)*0.3;
+      if (f.y > H){ f.y = -4; f.x = Math.random()*W; }
+      x.moveTo(f.x, f.y); x.arc(f.x, f.y, f.r, 0, 6.29);
+    });
+    x.fill(); requestAnimationFrame(draw);
+  })(0);
+})();
+</script>
 </body>
 </html>
