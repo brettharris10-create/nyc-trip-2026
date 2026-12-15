@@ -20,18 +20,20 @@
   .fixed{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:8px; padding:18px 22px; margin-bottom:26px;}
   .fixed h2{font-size:1.15rem; margin-bottom:8px; font-family:Helvetica,Arial,sans-serif;}
   .fixed ul{list-style:none;}
-  .fixed li{padding:3px 0; color:var(--ink);}
+  .fixed li{padding:3px 0;}
   .fixed li span{color:var(--muted); font-size:.92rem;}
   .day{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 26px; margin-bottom:22px; box-shadow:0 1px 3px rgba(20,32,46,.06);}
   .day .date{font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2);}
-  .day h2{font-size:1.5rem; font-weight:normal; margin:4px 0 14px;}
+  .day h2{font-size:1.5rem; font-weight:normal; margin:2px 0 4px;}
+  .day .theme{color:var(--muted); font-style:italic; margin-bottom:12px;}
   .day h3{font-family:Helvetica,Arial,sans-serif; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px;}
   .day ul{margin-left:20px;}
   .day li{margin:5px 0;}
+  .day li b{font-family:Helvetica,Arial,sans-serif; font-size:.88rem; font-weight:bold; color:var(--accent2); margin-right:4px;}
   .note{background:#fdf6e3; border:1px solid #eadfae; border-radius:6px; padding:10px 14px; font-size:.95rem; margin-top:14px;}
-  .book{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 26px;}
+  .book{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px 26px; margin-bottom:22px;}
   .book h2{font-size:1.3rem; font-weight:normal; margin-bottom:10px;}
-  .book ol{margin-left:22px;}
+  .book ol,.book ul{margin-left:22px;}
   .book li{margin:6px 0;}
   footer{text-align:center; color:var(--muted); font-size:.85rem; padding:0 20px 40px; font-family:Helvetica,Arial,sans-serif;}
   @media (max-width:560px){ header h1{font-size:2rem;} .day{padding:20px;} }
@@ -41,110 +43,137 @@
 <header>
   <div class="kicker">Christmas in New York</div>
   <h1>The Harris Family Takes Manhattan</h1>
-  <p>December 26–30, 2026 · The Kimberly Hotel, Midtown East</p>
+  <p>December 26–30, 2026 · 4 nights · The Kimberly Hotel, 145 E 50th Street, Midtown East</p>
   <div class="who">Brett · Jessi · Kathryn · Sarah · Grandma</div>
 </header>
 <main>
 
   <section class="fixed">
-    <h2>Fixed points</h2>
+    <h2>The trip at a glance</h2>
     <ul>
-      <li><strong>Sat Dec 26</strong> — DL 1034, Atlanta to LaGuardia, 9:40 AM to 11:54 AM</li>
-      <li><strong>Sun Dec 27</strong> — Serendipity 3, 4:30 PM, Upper East Side <span>(225 E 60th St, 2 guests, Dining Room)</span></li>
-      <li><strong>Tue Dec 29</strong> — The Lion King, 2:00 PM, Minskoff Theatre <span>(Broadway Direct TGXNC6W)</span></li>
-      <li><strong>Wed Dec 30</strong> — DL 1409, LaGuardia to Atlanta, 10:00 AM <span>(leave the hotel by 7:45 AM, home 12:45 PM)</span></li>
+      <li><strong>Sat Dec 26</strong> — Fly Atlanta to JFK, 9:55 AM to 12:12 PM <span>(Delta)</span></li>
+      <li><strong>Sun Dec 27</strong> — Serendipity 3, 4:30 PM <span>(225 E 60th St, Upper East Side; 2 under Jessi, 2 under Brett)</span></li>
+      <li><strong>Tue Dec 29</strong> — The Lion King, 2:00 PM, Minskoff Theatre <span>(200 W 45th St, 5 tickets confirmed)</span></li>
+      <li><strong>Wed Dec 30</strong> — DL 1409, LaGuardia to Atlanta, 10:00 AM to 12:38 PM <span>(leave the hotel 7:00 to 7:15 AM)</span></li>
     </ul>
   </section>
 
   <section class="day">
     <div class="date">Saturday · December 26</div>
-    <h2>Arrival and Downtown</h2>
-    <h3>The plan</h3>
+    <h2>Arrival Day</h2>
+    <p class="theme">Settle in, Midtown Christmas magic and Rockefeller Center</p>
     <ul>
-      <li>Land 11:54 AM, hotel by about 1:00 PM, drop bags and eat lunch near the hotel</li>
-      <li>Head downtown mid afternoon: 9/11 Memorial pools (outdoors, free, go at your own pace; the museum itself is optional and heavy for the girls)</li>
-      <li>Dominique Ansel in SoHo on the way down or back (the Cronut sells out in the morning, so expect the other pastries, which are still worth it)</li>
+      <li><b>12:12 PM</b> Arrive at JFK. Allow 60 to 90 minutes for deplaning, baggage, and the ride in. Take an Uber/Lyft XL or prearranged car to the Kimberly; with five people and luggage, arrange a larger vehicle rather than a standard taxi.</li>
+      <li><b>3:00 PM</b> Walk from the Kimberly toward Fifth Avenue and take in the holiday decorations.</li>
+      <li><b>3:15 PM</b> St. Patrick's Cathedral, directly across Fifth Avenue from Rockefeller Center. Best before the tree, while it is still light enough to enjoy the stained glass.</li>
+      <li><b>4:15–5:30 PM</b> Rockefeller Center: the Christmas tree and holiday decorations as it gets dark. FAO Schwarz or the American Girl store if there is time before dinner.</li>
+      <li><b>6:00–7:30 PM</b> Dinner, kept easy on night one: Ellen's Stardust Diner (singing waitstaff, expect a wait, no reservations), Carmine's (family style Italian, enormous portions), or Bistango right at the hotel if everyone is tired.</li>
     </ul>
-    <h3>If energy holds, pick one</h3>
-    <ul>
-      <li>Staten Island Ferry at dusk (free, about an hour round trip, Statue of Liberty views from the water; sunset is about 4:35 PM)</li>
-      <li>Brooklyn Bridge walk (to the first tower and back if little legs are tired)</li>
-    </ul>
-    <p class="note">Evening: early night. The Rockefeller tree and the Saks light show are a short walk from the hotel if anyone wants one last look.</p>
   </section>
 
   <section class="day">
     <div class="date">Sunday · December 27</div>
-    <h2>Museums and Midtown</h2>
-    <h3>The plan</h3>
+    <h2>Upper West Side and Midtown</h2>
+    <p class="theme">Dinosaurs, Central Park, American Girl, FAO Schwarz and Serendipity 3</p>
     <ul>
-      <li>American Museum of Natural History at opening, 10:00 AM (dinosaurs and the planetarium; 2 to 2.5 hours is the sweet spot)</li>
-      <li>Central Park stroll on the way back across (the park borders the museum)</li>
-      <li>Top of the Rock in the late afternoon (timed tickets; a slot around 3:30 to 4:00 PM gives daylight, sunset, and city lights in one visit)</li>
-      <li>Rockefeller Center tree and FAO Schwarz for the girls</li>
-      <li>Serendipity 3 at 4:30 PM, Upper East Side</li>
+      <li><b>9:00 AM–12:00 PM</b> American Museum of Natural History (special holiday hours 9 AM to 8 PM that day; advance tickets recommended). Prioritize the dinosaur fossils, the blue whale, the mammal halls and African elephants, and the space exhibits. About three hours, not everything.</li>
+      <li><b>12:00–1:00 PM</b> Lunch on the Upper West Side: La Pecora Bianca UWS or a casual café around Columbus Avenue.</li>
+      <li><b>1:00–3:30 PM</b> Central Park, south and central: enter near 79th Street, walk to Strawberry Fields, Bethesda Terrace and the fountain, Bow Bridge if energy holds, then south toward 59th Street. Horse drawn carriage ride and hot chocolate are both on the table; keep it flexible with the weather.</li>
+      <li><b>4:30 PM</b> Serendipity 3, 225 E 60th Street. The Frrrozen Hot Chocolate is the main attraction; the enormous sundaes are built for sharing.</li>
+      <li><b>After</b> American Girl Place (75 Rockefeller Plaza, allow 60 to 75 minutes, doll salon and café) and FAO Schwarz (30 Rockefeller Plaza, allow 45 to 60 minutes, giant piano and toy soldiers).</li>
     </ul>
-    <h3>Flex</h3>
-    <ul>
-      <li>Bryant Park Winter Village in the evening (skating and holiday shops, drop in, no booking)</li>
-      <li>Rockettes Christmas Spectacular at Radio City, 7:00 PM show (90 minutes, no intermission, a 10 minute walk from the hotel)</li>
-    </ul>
-    <p class="note">Heads up: Serendipity 3 at 4:30 and a 3:30 to 4:00 Top of the Rock slot sit on top of each other. One of them has to move before tickets get booked.</p>
+    <p class="note">Since Serendipity is an early dinner, maybe a light dinner back at the hotel, and possibly a date night after.</p>
   </section>
 
   <section class="day">
     <div class="date">Monday · December 28</div>
-    <h2>The West Side</h2>
-    <h3>The plan</h3>
+    <h2>Lower Manhattan</h2>
+    <p class="theme">Statue of Liberty views, Battery Park, 9/11 Memorial and World Trade Center</p>
     <ul>
-      <li>Chelsea Market in the morning (indoors, warm, graze your way through breakfast and lunch)</li>
-      <li>The High Line from Chelsea Market (elevated park, views, go as far as the group wants and come down anywhere)</li>
-      <li>Whitney Museum at the High Line's south end (American art, manageable size; closed Tuesdays, which is why it lives on Monday)</li>
+      <li><b>8:00–9:00 AM</b> Breakfast near the hotel</li>
+      <li><b>9:00–9:30 AM</b> Travel downtown to Whitehall Ferry Terminal (4 South Street). Easiest with five: taxi or rideshare, 20 to 30 minutes. Subway alternative: R train from 49th Street to Whitehall Street.</li>
+      <li><b>9:30–10:30 AM</b> Staten Island Ferry round trip. Completely free, no tickets or reservations. About 25 minutes each way; stay on board at St. George and ride straight back. Outdoor deck for Statue of Liberty and Ellis Island views, indoor seating if it is too cold.</li>
+      <li><b>10:30–11:15 AM</b> Battery Park and the waterfront, family pictures and harbor views.</li>
+      <li><b>11:30 AM–12:30 PM</b> Lunch in the Financial District: George's at 89 Greenwich Street, a classic diner with a broad menu.</li>
+      <li><b>12:30–1:30 PM</b> 9/11 Memorial, the outdoor reflecting pools (free).</li>
+      <li><b>1:30–3:00 PM</b> Optional 9/11 Museum. Worth it, but emotionally intense; decide based on how the girls are doing.</li>
+      <li><b>3:00–4:00 PM</b> The Oculus and World Trade Center.</li>
+      <li><b>4:00–5:00 PM</b> Relaxed afternoon, return to the hotel.</li>
+      <li><b>5:30–7:00 PM</b> Dinner, and consider exploring the Bryant Park Christmas market.</li>
     </ul>
-    <h3>Flex</h3>
-    <ul>
-      <li>MoMA in the late afternoon if the group still has legs (Starry Night is the headline)</li>
-      <li>Joe's Pizza on Carmine Street in the Village for slices</li>
-    </ul>
-    <p class="note">Weather swap: if Monday turns wet or bitter, trade days with Sunday's outdoor pieces. The museums work in any order; the High Line and Central Park are the weather sensitive parts.</p>
+    <p class="note">Bring warm coats, hats, and gloves; the ferry's outdoor decks are windy in December. Do not pay for a Statue of Liberty cruise when the ferry is free. Check the official ferry schedule closer to the day; midday weekday ferries generally run every 30 minutes.</p>
   </section>
 
   <section class="day">
     <div class="date">Tuesday · December 29</div>
-    <h2>Lion King Day</h2>
-    <h3>The plan</h3>
+    <h2>Bryant Park and Broadway</h2>
+    <p class="theme">Christmas market, ice skating and The Lion King. Start early.</p>
     <ul>
-      <li>The Met in the morning, open at 10:00 AM, highlights only (the Egyptian wing lands best with the girls), out by 12:30 PM</li>
-      <li>Lunch near the theater, at the Minskoff by 1:30 PM</li>
-      <li>The Lion King, 2:00 PM</li>
+      <li><b>8:00–8:45 AM</b> Breakfast at the hotel or nearby.</li>
+      <li><b>9:00–10:15 AM</b> Bryant Park ice skating. Reserve the 9 AM session in advance for 5 people to beat the crowds. Admission is free with your own skates; rentals are extra. A session runs about 70 minutes including skates and lockers.</li>
+      <li><b>10:15–11:15 AM</b> New York Public Library: Astor Hall and the marble staircase, the Rose Main Reading Room if visitor access is open, and the special exhibitions.</li>
+      <li><b>11:15 AM–12:00 PM</b> Bryant Park Christmas market and holiday shopping (weekday hours 11 AM to 8 PM).</li>
+      <li><b>12:00–12:50 PM</b> Lunch near Bryant Park, possibly swinging back to the hotel to change before the theater.</li>
+      <li><b>1:00 PM</b> Walk toward the Minskoff Theatre, arriving around 1:30 PM.</li>
+      <li><b>2:00 PM</b> The Lion King, Minskoff Theatre, 200 W 45th Street.</li>
+      <li><b>5:00–6:00 PM</b> Times Square for family pictures, souvenir shopping, and the lights.</li>
+      <li><b>6:00–7:30 PM</b> Dinner: Carmine's, Ellen's Stardust Diner if it did not happen on arrival night, or Bistango near the hotel. Keep the evening flexible.</li>
     </ul>
-    <h3>Flex</h3>
-    <ul>
-      <li>The Guggenheim before the Met, only on an early start and high energy: 45 minutes up the spiral ramp is a complete visit, five minutes from the Met. If the morning runs late, cut this first and feel no guilt.</li>
-    </ul>
-    <p class="note">Evening: early dinner in the Theater District and an early night before travel day. Bryant Park is the fallback if it got skipped Sunday.</p>
   </section>
 
   <section class="day">
     <div class="date">Wednesday · December 30</div>
-    <h2>Home</h2>
+    <h2>Departure Day</h2>
     <ul>
-      <li>Breakfast near the hotel, pack, out by 7:45 AM</li>
-      <li>DL 1409, 10:00 AM to Atlanta, landing 12:45 PM</li>
+      <li><b>7:00–7:15 AM</b> Leave the hotel. Arrange an Uber/Lyft XL or prebooked vehicle the night before; aim to be at LaGuardia around 8:00 AM.</li>
+      <li><b>10:00 AM</b> DL 1409 home to Atlanta, arriving 12:38 PM.</li>
     </ul>
   </section>
 
   <section class="book">
-    <h2>Worth booking ahead</h2>
+    <h2>If energy or weather opens a door</h2>
+    <ul>
+      <li><strong>Top of the Rock</strong> — one of the best skyline views in Manhattan, Empire State Building and Central Park in frame. Allow 60 to 90 minutes. Could fit Saturday evening or Sunday if Central Park runs short. Only worth it in clear weather.</li>
+      <li><strong>Circle Line Sightseeing Cruises</strong> — a shorter boat ride with Statue of Liberty views, appealing if it is very cold.</li>
+    </ul>
+  </section>
+
+  <section class="book">
+    <h2>Restaurants by neighborhood</h2>
+    <ul>
+      <li><strong>Carmine's</strong> — 200 W 44th St, Theater District. Family style Italian, huge portions, great for five. Best for sharing.</li>
+      <li><strong>Ellen's Stardust Diner</strong> — 1650 Broadway. Singing servers, Broadway songs, the most fun for the girls. No reservations, expect a wait.</li>
+      <li><strong>La Pecora Bianca Bryant Park</strong> — 20 W 40th St. Good Italian for the Bryant Park and Broadway day.</li>
+      <li><strong>Bistango</strong> — 145 E 50th St, at the Kimberly. Convenient and quieter when everyone needs a break.</li>
+      <li><strong>George's</strong> — 89 Greenwich St, Financial District. Casual diner, lots of options, for the downtown lunch.</li>
+      <li><strong>Serendipity 3</strong> — 225 E 60th St, Upper East Side. Sunday 4:30 PM reservation is already in.</li>
+    </ul>
+    <p class="note">Christmas week with a party of five: make the dinner reservations now where a place takes them.</p>
+  </section>
+
+  <section class="book">
+    <h2>Getting around</h2>
+    <ul>
+      <li>JFK to the Kimberly, and the Kimberly to LaGuardia: prearranged XL vehicle</li>
+      <li>Rockefeller Center and Bryant Park: walk from the hotel</li>
+      <li>Natural History Museum and Battery Park: subway or Uber</li>
+      <li>Central Park back to Rockefeller Center, and Battery Park to the 9/11 Memorial: walk</li>
+      <li>Download the subway map before leaving, use tap to pay on rides, and wear comfortable shoes. Hats, gloves, and warm layers, especially for the harbor and the skating rink.</li>
+    </ul>
+  </section>
+
+  <section class="book">
+    <h2>Booking checklist</h2>
     <ol>
-      <li>Top of the Rock timed tickets for Sunday afternoon</li>
-      <li>Timed entry for the Natural History Museum (Sunday) and the Met (Tuesday) where offered</li>
-      <li>Rockettes tickets, if you add the Sunday 7:00 PM show</li>
+      <li>Bryant Park ice skating: Tuesday Dec 29, 9 AM session, 5 people</li>
+      <li>Natural History Museum tickets: Sunday Dec 27, morning, 5 people</li>
+      <li>Dinner reservations for the week (party of five, Christmas week)</li>
+      <li>XL car bookings for JFK pickup and the LaGuardia run</li>
     </ol>
-    <p class="note">Crossed off: Macy's Santaland closes December 24, two days before you land.</p>
+    <p class="note">Guiding rule for the week: do not overbook. Christmas week in New York is crowded, so leave room for hot chocolate, pictures, and hotel breaks. The 9/11 Museum stays optional, and Top of the Rock only earns a slot in clear weather.</p>
   </section>
 
 </main>
-<footer>Harris family trip planner · Built with Muse · Full plan also lives in the Wanderlog trip</footer>
+<footer>Harris family trip planner · Source: the family's NYC 12/2026 planning doc · Built with Muse</footer>
 </body>
 </html>
