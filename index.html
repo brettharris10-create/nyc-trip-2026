@@ -223,7 +223,7 @@
 
   <section class="book">
     <h2>Booking checklist</h2>
-    <p style="color:var(--muted); font-size:.92rem; margin-bottom:8px;">Tick things off as they get booked. Your ticks are saved on this device.</p>
+    <p style="color:var(--muted); font-size:.92rem; margin-bottom:8px;">Tick things off as they get booked. Ticks sync across the family's devices.</p>
     <ul class="checks" data-store="nyc-book">
       <li><label><input type="checkbox" id="bk-skate"><span>Bryant Park ice skating: Tuesday Dec 29, 9 AM session, 5 people</span></label></li>
       <li><label><input type="checkbox" id="bk-amnh"><span>Natural History Museum tickets: Sunday Dec 27, morning, 5 people</span></label></li>
@@ -313,7 +313,7 @@
   pin(40.7527,-73.9813, colors.tue, '<b>New York Public Library</b><br>Tuesday 10:15 AM');
   pin(40.7580,-73.9865, colors.tue, '<b>Minskoff Theatre</b><br>The Lion King, Tuesday 2:00 PM');
 })();
-// Checklists persist on this device
+// Checklists: local cache for instant paint; Firebase sync below keeps devices in step
 document.querySelectorAll('.checks input[type=checkbox]').forEach(function(box){
   var key = 'harris-nyc-' + box.id;
   try{ box.checked = localStorage.getItem(key) === '1'; }catch(e){}
@@ -335,6 +335,37 @@ document.querySelectorAll('.checks input[type=checkbox]').forEach(function(box){
     x.fill(); requestAnimationFrame(draw);
   })(0);
 })();
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, onValue, set } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+const firebaseConfig = {
+  apiKey: 'AIzaSyB9_8Haqpq6OrLWczgWNouNrXWMPpdE9tc',
+  authDomain: 'harris-nyc-trip.firebaseapp.com',
+  databaseURL: 'https://harris-nyc-trip-default-rtdb.firebaseio.com',
+  projectId: 'harris-nyc-trip',
+  storageBucket: 'harris-nyc-trip.firebasestorage.app',
+  messagingSenderId: '96837160959',
+  appId: '1:96837160959:web:63463c676e8467a5f7a1ca'
+};
+try {
+  const db = getDatabase(initializeApp(firebaseConfig));
+  const boxes = document.querySelectorAll('.checks input[type=checkbox]');
+  boxes.forEach(function(box){
+    box.addEventListener('change', function(){
+      set(ref(db, 'checklists/' + box.id), box.checked ? true : false);
+    });
+  });
+  onValue(ref(db, 'checklists'), function(snap){
+    const data = snap.val() || {};
+    boxes.forEach(function(box){
+      if (box.id in data && box.checked !== !!data[box.id]) {
+        box.checked = !!data[box.id];
+        try { localStorage.setItem('harris-nyc-' + box.id, box.checked ? '1' : '0'); } catch(e) {}
+      }
+    });
+  });
+} catch(e) { /* local-only fallback already wired above */ }
 </script>
 </body>
 </html>
