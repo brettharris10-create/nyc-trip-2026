@@ -80,6 +80,24 @@
     .day,.book,.fixed{break-inside:avoid; box-shadow:none;}
   }
 </style>
+<script>
+(function(){
+  var PAGE_VERSION = "2026-12-26-2";
+  try {
+    fetch("version.json?ts=" + Date.now(), {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(v){
+        if (v && v.version && v.version !== PAGE_VERSION) {
+          if (sessionStorage.getItem("nycReloadedFor") !== v.version) {
+            sessionStorage.setItem("nycReloadedFor", v.version);
+            location.reload();
+          }
+        }
+      })
+      .catch(function(){});
+  } catch(e) {}
+})();
+</script>
 </head>
 <body>
 <canvas id="snow"></canvas>
