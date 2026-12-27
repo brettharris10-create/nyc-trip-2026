@@ -68,6 +68,11 @@
   .checks label{cursor:pointer; display:flex; gap:10px; align-items:flex-start;}
   .checks input{margin-top:5px; width:17px; height:17px; accent-color:var(--accent);}
   .checks input:checked + span{color:var(--muted); text-decoration:line-through;}
+  .day ul.checks{list-style:none; margin-left:2px;}
+  .day .checks li{display:flex; gap:10px; align-items:flex-start;}
+  .day .checks input{margin-top:4px; width:17px; height:17px; accent-color:var(--accent); flex:none;}
+  .day li:has(input:checked) .txt{color:var(--muted); text-decoration:line-through;}
+
   .cols{display:grid; grid-template-columns:1fr 1fr; gap:0 34px;}
   @media (max-width:640px){ .cols{grid-template-columns:1fr;} }
   #printbtn{display:block; margin:6px auto 0; background:var(--accent); color:#fff; border:none; border-radius:999px; padding:11px 26px; font-family:Helvetica,Arial,sans-serif; font-size:.95rem; cursor:pointer;}
@@ -82,7 +87,7 @@
 </style>
 <script>
 (function(){
-  var PAGE_VERSION = "2026-12-26-4";
+  var PAGE_VERSION = "2026-12-26-5";
   try {
     fetch("version.json?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.json(); })
@@ -285,6 +290,25 @@
 </main>
 <footer>Harris family trip planner · Source: the family's NYC 12/2026 planning doc · Photos: Wikimedia Commons · Built with Muse</footer>
 
+<script>
+// Turn each day's itinerary into a check-off list (wired into the same local + Firebase sync as the other checklists)
+document.querySelectorAll('section.day').forEach(function(sec){
+  var day = (sec.className.match(/day\s+(\w+)/) || [])[1] || 'day';
+  var ul = sec.querySelector('ul');
+  if (!ul) return;
+  ul.classList.add('checks');
+  ul.querySelectorAll(':scope > li').forEach(function(li, i){
+    var span = document.createElement('span');
+    span.className = 'txt';
+    while (li.firstChild) span.appendChild(li.firstChild);
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.id = 'dy-' + day + '-' + (i + 1);
+    li.appendChild(box);
+    li.appendChild(span);
+  });
+});
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 // Countdown to wheels up, Sat Dec 26 2026 9:55 AM ET
