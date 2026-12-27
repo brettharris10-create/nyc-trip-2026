@@ -109,7 +109,7 @@
 </style>
 <script>
 (function(){
-  var PAGE_VERSION = "2026-12-26-7";
+  var PAGE_VERSION = "2026-12-26-8";
   try {
     fetch("version.json?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.json(); })
@@ -353,7 +353,9 @@ document.querySelectorAll('section.day').forEach(function(sec){
   var names = ['Sat Dec 26','Sun Dec 27','Mon Dec 28','Tue Dec 29','Wed Dec 30'];
   fetch(url).then(function(r){return r.json();}).then(function(j){
     var d = j.daily, hr = j.hourly, html = '';
+    var wxToday = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
     for (var i=0;i<d.time.length;i++){
+      if (d.time[i] < wxToday) continue;
       html += '<div class="wx" data-day="' + i + '"><div class="d">' + names[i] + '</div><div class="t">' + Math.round(d.temperature_2m_max[i]) + '\u00B0 / ' + Math.round(d.temperature_2m_min[i]) + '\u00B0</div><div class="c">' + (codes[d.weather_code[i]]||'') + (d.precipitation_probability_max && d.precipitation_probability_max[i]!=null ? ' \u00B7 ' + d.precipitation_probability_max[i] + '% precip' : '') + '</div><div class="tap">Tap for hours</div></div>';
     }
     html += '<div id="wxdetail" hidden></div>';
