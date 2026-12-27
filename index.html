@@ -109,7 +109,7 @@
 </style>
 <script>
 (function(){
-  var PAGE_VERSION = "2026-12-26-8";
+  var PAGE_VERSION = "2026-12-26-9";
   try {
     fetch("version.json?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.json(); })
@@ -141,7 +141,7 @@
     <h2>The trip at a glance</h2>
     <ul>
       <li><strong>Sat Dec 26</strong> — Fly Atlanta to JFK, 9:55 AM to 12:12 PM <span>(Delta)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fly%20Atlanta%20to%20JFK%20(Delta)&dates=20261226T145500Z/20261226T171200Z&details=Harris%20family%20NYC%20trip%20begins&location=JFK%20Airport">Add to calendar</a></li>
-      <li><strong>Sun Dec 27</strong> — Lower Manhattan day: 9/11 Museum and the Staten Island Ferry, then Serendipity 3, 4:30 PM <span>(225 E 60th St, Upper East Side; 2 under Jessi, 2 under Brett)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Serendipity%203&dates=20261227T213000Z/20261227T230000Z&details=Frrrozen%20Hot%20Chocolate&location=225%20E%2060th%20St%2C%20New%20York%2C%20NY">Add to calendar</a></li>
+      <li><strong>Sun Dec 27</strong> — Lower Manhattan day: Memorial pools and the Staten Island Ferry, then Serendipity 3, 4:30 PM <span>(225 E 60th St, Upper East Side; 2 under Jessi, 2 under Brett)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Serendipity%203&dates=20261227T213000Z/20261227T230000Z&details=Frrrozen%20Hot%20Chocolate&location=225%20E%2060th%20St%2C%20New%20York%2C%20NY">Add to calendar</a></li>
       <li><strong>Mon Dec 28</strong> — American Museum of Natural History, 10:00 AM <span>(storm day, spent indoors)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=American%20Museum%20of%20Natural%20History&dates=20261228T150000Z/20261228T180000Z&details=Storm%20day%20indoors%3A%20dinosaurs%2C%20the%20blue%20whale%2C%20mammal%20halls&location=American%20Museum%20of%20Natural%20History%2C%20New%20York%2C%20NY">Add to calendar</a></li>
       <li><strong>Tue Dec 29</strong> — The Lion King, 2:00 PM, Minskoff Theatre <span>(200 W 45th St, 5 tickets confirmed)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The%20Lion%20King&dates=20261229T190000Z/20261229T214500Z&details=5%20tickets%2C%20Broadway%20Direct%20TGXNC6W&location=Minskoff%20Theatre%2C%20200%20W%2045th%20St%2C%20New%20York%2C%20NY">Add to calendar</a></li>
       <li><strong>Wed Dec 30</strong> — DL 1409, LaGuardia to Atlanta, 10:00 AM to 12:38 PM <span>(leave the hotel 7:00 to 7:15 AM)</span><a class="cal" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fly%20home%20DL%201409%20LGA%20to%20Atlanta&dates=20261230T150000Z/20261230T173800Z&details=Leave%20the%20Kimberly%20by%207%3A15%20AM&location=LaGuardia%20Airport">Add to calendar</a></li>
@@ -177,15 +177,15 @@
     <div class="body">
     <div class="date">Sunday · December 27</div>
     <h2>Lower Manhattan</h2>
-    <p class="theme">Statue of Liberty views from the ferry, the 9/11 Museum and the Memorial pools, then Serendipity uptown</p>
+    <p class="theme">Statue of Liberty views from the ferry and the Memorial pools, then Serendipity uptown</p>
     <ul>
       <li><b>8:00–9:00 AM</b> Breakfast near the hotel</li>
       <li><b>9:00–9:30 AM</b> Travel downtown by taxi or rideshare. Subway alternative: R train from 49th Street to Whitehall Street.</li>
       <li><b>9:45–10:15 AM</b> 9/11 Memorial, the outdoor reflecting pools (free). Do them first while the day is dry, since the pools sit right outside the Museum. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=9%2F11+Memorial,+New+York,+NY">Directions</a></li>
       <li><b>10:30–11:30 AM</b> Staten Island Ferry round trip from Whitehall Terminal. Free, about 25 minutes each way; the Statue of Liberty passes on the right side heading out. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Staten+Island+Ferry+Whitehall+Terminal,+New+York,+NY">Directions</a></li>
       <li><b>11:45 AM–12:30 PM</b> Lunch in the Financial District: George's at 89 Greenwich Street, a classic diner with a broad menu.</li>
-      <li><b>12:45–3:00 PM</b> 9/11 Museum, the main event today and indoors. Worth it, but emotionally intense; gauge how the girls are doing as you go.</li>
-      <li><b>3:00–3:30 PM</b> The Oculus and World Trade Center on the way out.</li>
+      <li><b>12:45–1:30 PM</b> The Oculus and World Trade Center, indoors and unhurried.</li>
+      <li><b>Afternoon</b> The 9/11 Museum is skipped by choice (decided Dec 26), so the afternoon is open: linger at Battery Park, head back uptown early, or fit in FAO Schwarz before Serendipity.</li>
       <li><b>4:30 PM</b> Serendipity 3, 225 E 60th Street; the reservation stands. The Frrrozen Hot Chocolate is the main attraction; the enormous sundaes are built for sharing. <a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Serendipity+3,+225+E+60th+St,+New+York,+NY">Directions</a></li>
       <li><b>After</b> FAO Schwarz only if energy holds; American Girl was done Saturday night. Otherwise an early night.</li>
     </ul>
@@ -405,7 +405,7 @@ document.querySelectorAll('section.day').forEach(function(sec){
   pin(40.7580,-73.9772, colors.sun, '<b>American Girl Place and FAO Schwarz</b><br>Rockefeller Plaza, Sunday after Serendipity if energy holds');
   pin(40.7013,-74.0129, colors.sun, '<b>Whitehall Ferry Terminal</b><br>Sunday 10:30 AM, Staten Island Ferry');
   pin(40.7033,-74.0170, colors.sun, '<b>Battery Park</b><br>Sunday morning');
-  pin(40.7115,-74.0134, colors.sun, '<b>9/11 Memorial and the Oculus</b><br>Sunday, pools 9:45 AM and Museum 12:45 PM');
+  pin(40.7115,-74.0134, colors.sun, '<b>9/11 Memorial and the Oculus</b><br>Sunday, pools 9:45 AM and the Oculus after lunch; Museum skipped');
   pin(40.7536,-73.9832, colors.tue, '<b>Bryant Park</b><br>Tuesday 9:00 AM skating, then the market');
   pin(40.7527,-73.9813, colors.tue, '<b>New York Public Library</b><br>Tuesday 10:15 AM');
   pin(40.7580,-73.9865, colors.tue, '<b>Minskoff Theatre</b><br>The Lion King, Tuesday 2:00 PM');
