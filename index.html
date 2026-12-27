@@ -83,6 +83,17 @@
   .day .checks li{display:flex; gap:10px; align-items:flex-start;}
   .day .checks input{margin-top:4px; width:17px; height:17px; accent-color:var(--accent); flex:none;}
   .day li:has(input:checked) .txt{color:var(--muted); text-decoration:line-through;}
+  section.day.past img.photo{display:none;}
+  section.day.past .theme, section.day.past ul, section.day.past .note{display:none;}
+  section.day.past .body{padding:12px 18px;}
+  section.day.past{opacity:.75;}
+  section.day.past .date::after{content:' \u00B7 done \u2014 tap to reopen'; color:var(--accent2); letter-spacing:.04em;}
+  section.day.past.showpast img.photo{display:block;}
+  section.day.past.showpast .theme, section.day.past.showpast ul, section.day.past.showpast .note{display:block;}
+  section.day.past .date{cursor:pointer;}
+  .fixed li.past{opacity:.55;}
+  .fixed li.past strong{text-decoration:line-through;}
+
 
   .cols{display:grid; grid-template-columns:1fr 1fr; gap:0 34px;}
   @media (max-width:640px){ .cols{grid-template-columns:1fr;} }
@@ -98,7 +109,7 @@
 </style>
 <script>
 (function(){
-  var PAGE_VERSION = "2026-12-26-6";
+  var PAGE_VERSION = "2026-12-26-7";
   try {
     fetch("version.json?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.json(); })
@@ -450,6 +461,28 @@ try {
     });
   });
 } catch(e) { /* local-only fallback already wired above */ }
+</script>
+<script>
+// Collapse days that are over (New York time): past itinerary days fold to a slim bar, past weather days fall off
+(function(){
+  var today = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  var dates = {sat:'2026-12-26', sun:'2026-12-27', mon:'2026-12-28', tue:'2026-12-29', wed:'2026-12-30'};
+  document.querySelectorAll('section.day').forEach(function(sec){
+    var key = (sec.className.match(/day\s+(\w+)/) || [])[1];
+    if (key && dates[key] && dates[key] < today) {
+      sec.classList.add('past');
+      var dateEl = sec.querySelector('.date');
+      if (dateEl) dateEl.addEventListener('click', function(){ sec.classList.toggle('showpast'); });
+    }
+  });
+  document.querySelectorAll('.fixed li').forEach(function(li){
+    var m = li.textContent.match(/(Sat|Sun|Mon|Tue|Wed) Dec (\d+)/);
+    if (!m) return;
+    var ds = '2026-12-' + m[2];
+    if (ds < today) li.classList.add('past');
+  });
+  window.__nycToday = today;
+})();
 </script>
 </body>
 </html>
